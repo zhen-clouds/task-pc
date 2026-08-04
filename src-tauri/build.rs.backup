@@ -1,0 +1,22 @@
+use std::fs;
+use std::path::Path;
+
+fn main() {
+    // 确保 resources 目录存在
+    let resources_dir = Path::new("resources");
+    if !resources_dir.exists() {
+        std::fs::create_dir_all(resources_dir)
+            .expect("Failed to create resources directory");
+    }
+
+    // 复制配置文件到 resources 目录（如果不存在）
+    let config_src = Path::new("config/config.toml");
+    let config_dest = resources_dir.join("config.toml");
+
+    if config_src.exists() && !config_dest.exists() {
+        fs::copy(config_src, config_dest)
+            .expect("Failed to copy config.toml to resources");
+    }
+
+    tauri_build::build()
+}
